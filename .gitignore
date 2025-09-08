@@ -13,7 +13,7 @@ build/
 env/
 venv/
 
-data/
+/data/
 *.mp4
 *.avi
 *.csv
