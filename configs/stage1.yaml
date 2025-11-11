@@ -1,0 +1,42 @@
+# Stage 1: Binary impact detection
+# TSM-ResNet50 trained with weighted BCE loss
+
+model:
+  architecture: tsm_resnet50
+  n_frames: 30
+  pretrained: true
+  shift_fraction: 0.125
+  dropout: 0.5
+  num_classes: 1
+
+data:
+  video_dir: data/train
+  labels_csv: data/train_labels.csv
+  metadata_csv: data/video_metadata.csv
+  clip_window: 30
+  clip_stride: 5
+  min_visible_frames: 3
+  target_size: [224, 224]
+  train_ratio: 0.7
+  val_ratio: 0.15
+
+training:
+  epochs: 30
+  batch_size: 8
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  min_lr: 0.000001
+  max_grad_norm: 1.0
+  num_workers: 4
+  early_stopping_patience: 7
+
+augmentation:
+  horizontal_flip: 0.5
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  hue_sat_value: true
+  random_crop_scale: [0.8, 1.0]
+
+output:
+  checkpoint_dir: checkpoints/stage1
+  log_dir: logs/stage1
