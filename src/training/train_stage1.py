@@ -170,8 +170,8 @@ class Stage1Trainer:
             loss.backward()
 
             # Gradient clipping
-            max_norm = self.config.get("max_grad_norm", 1.0)
-            nn.utils.clip_grad_norm_(self.model.parameters(), max_norm)
+            clip_norm = self.config.get("max_grad_norm", 1.0)
+            nn.utils.clip_grad_norm_(self.model.parameters(), clip_norm)
 
             self.optimizer.step()
 
