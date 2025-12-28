@@ -16,6 +16,7 @@ def sweep_thresholds(
     labels: np.ndarray,
     thresholds: Optional[np.ndarray] = None,
     metric: str = "f1",
+    verbose: bool = False,
 ) -> Dict:
     """
     Sweep confidence thresholds and find the optimal operating point.
