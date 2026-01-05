@@ -29,7 +29,7 @@ Player safety is a major concern in American football, and identifying helmet-to
 
 | Stage | Metric | Score |
 |-------|--------|-------|
-| Stage 1 (Impact Detection) | Clip-level F1 | 0.82 |
+| Stage 1 (Impact Detection) | Clip-level F1 | 0.83 |
 | Stage 2 (Helmet Classification) | Micro-F1 @ IoU 0.35 | 0.71 |
 
 ## Project Structure
