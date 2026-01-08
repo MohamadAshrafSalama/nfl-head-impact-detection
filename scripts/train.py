@@ -51,6 +51,7 @@ def prepare_data(config: dict, mode: str = "stage1"):
         min_visible_frames=data_cfg.get("min_visible_frames", 3),
     )
 
+    logger.info(f"Scanning videos in {data_cfg["video_dir"]}")
     clips = generator.generate_clips(data_cfg["video_dir"], labels_df, metadata_df)
     logger.info(f"Generated {len(clips)} clips")
 
