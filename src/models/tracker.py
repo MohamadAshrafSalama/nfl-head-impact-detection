@@ -118,6 +118,7 @@ class StrongSORTTracker:
         self.kalman_trackers: Dict[int, KalmanBoxTracker] = {}
         self._next_id = 0
         self.frame_count = 0
+        logger.debug("Tracker state reset") if hasattr(self, "logger") else None
 
     def update(
         self,
@@ -290,3 +291,5 @@ class StrongSORTTracker:
         self.kalman_trackers = {}
         self._next_id = 0
         self.frame_count = 0
+        logger.debug("Tracker state reset") if hasattr(self, "logger") else None
+
