@@ -84,7 +84,7 @@ class TSMResNet50(nn.Module):
         pretrained: bool = True,
         shift_fraction: float = 0.125,
         dropout: float = 0.5,
-        num_classes: int = 1,
+        num_classes: int = 1,  # binary output
     ):
         super().__init__()
         self.n_frames = n_frames
@@ -157,7 +157,7 @@ class TSMResNet50(nn.Module):
 def build_tsm_resnet(
     n_frames: int = 30,
     pretrained: bool = True,
-    num_classes: int = 1,
+    num_classes: int = 1,  # binary output
     **kwargs,
 ) -> TSMResNet50:
     """Factory function for creating TSM-ResNet50 models."""
